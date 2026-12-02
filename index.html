@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17152b">
+  <title>Mini Game Party</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#"><span class="brand-mark">🎲</span><span>MINI GAME <b>PARTY</b></span></a>
+      <div class="top-actions"><span class="online-dot"></span><span id="connection-label">Chế độ thử nghiệm</span></div>
+    </header>
+    <main>
+      <section id="home-screen">
+        <div class="hero">
+          <div class="hero-copy">
+            <span class="eyebrow">🎉 TỤ HỌP • CHƠI GAME • CƯỜI THẢ GA</span>
+            <h1>Hôm nay<br><em>chơi gì đây?</em></h1>
+            <p>Tạo phòng riêng, gửi mã cho bạn bè và bắt đầu cuộc vui. Chơi trên điện thoại hay máy tính đều được.</p>
+            <div class="hero-buttons">
+              <button class="btn primary" id="create-room-btn">＋ Tạo phòng</button>
+              <button class="btn secondary" id="join-scroll-btn">Tham gia phòng ↗</button>
+            </div>
+          </div>
+          <div class="hero-art"><div class="float-card card-a">🃏</div><div class="float-card card-b">🎨</div><div class="float-card card-c">💣</div><div class="hero-orb">🎮</div></div>
+        </div>
+        <section class="join-panel" id="join-panel">
+          <div><h2>Vào phòng của bạn bè</h2><p>Nhập mã phòng gồm 5 ký tự</p></div>
+          <div class="join-fields"><input id="join-code" maxlength="5" placeholder="VD: A8K2Q" autocomplete="off"><button class="btn dark" id="join-room-btn">Tham gia</button></div>
+        </section>
+        <div class="section-heading"><div><span class="eyebrow">BỘ SƯU TẬP</span><h2>Chọn trò chơi</h2></div><span class="muted">6 trò chơi mini</span></div>
+        <div class="games-grid" id="games-grid"></div>
+        <p class="footer-note">Mini Game Party · Phiên bản đầu tiên · Chơi vui và văn minh nhé 💜</p>
+      </section>
+
+      <section id="room-screen" class="hidden">
+        <div class="room-top">
+          <button class="text-btn" id="back-home-btn">← Trang chủ</button>
+          <div class="room-code-box"><span>MÃ PHÒNG</span><strong id="room-code-display">-----</strong><button id="copy-code-btn" title="Sao chép mã">⧉</button></div>
+        </div>
+        <div class="room-layout">
+          <section class="room-main">
+            <div class="room-welcome"><span class="eyebrow">PHÒNG CHƠI RIÊNG</span><h1 id="room-title">Chào mừng đến phòng!</h1><p>Chọn trò chơi bên dưới rồi cùng bắt đầu.</p></div>
+            <div class="section-heading compact"><h2>Trò chơi</h2><span class="muted">2–10 người</span></div>
+            <div class="games-grid room-games" id="room-games-grid"></div>
+            <section class="game-stage hidden" id="game-stage"></section>
+          </section>
+          <aside class="players-panel">
+            <div class="players-title"><h3>Người chơi</h3><span id="player-count">1/10</span></div>
+            <div id="players-list"></div>
+            <div class="invite-tip">💌 <b>Mời bạn bè</b><p>Gửi mã phòng ở phía trên để mọi người tham gia.</p></div>
+          </aside>
+        </div>
+      </section>
+    </main>
+    <footer>Được làm để chơi cùng nhau <span>✦</span></footer>
+  </div>
+  <dialog id="name-dialog">
+    <form method="dialog" id="name-form">
+      <div class="dialog-icon">👋</div><h2>Bạn tên gì nhỉ?</h2><p>Đặt tên để bạn bè nhận ra bạn.</p>
+      <input id="player-name" maxlength="18" placeholder="Tên của bạn" required>
+      <button class="btn primary full" value="ok">Tiếp tục</button>
+    </form>
+  </dialog>
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
